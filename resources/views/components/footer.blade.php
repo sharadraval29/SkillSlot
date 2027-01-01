@@ -10,15 +10,8 @@
 <footer class="mt-16 border-t border-black/5 bg-white" data-motion-footer>
     <div class="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <a href="{{ $homeHref }}" class="inline-flex shrink-0 items-center gap-3 text-zinc-950 leading-none" data-motion-brand>
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
-                    <svg viewBox="0 0 56 52" class="block h-9 w-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M8 42V10l16 8 16-8v32l-16-8-16 8Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M24 16c0-3.866 3.134-7 7-7s7 3.134 7 7c0 5.044-7 11-7 11s-7-5.956-7-11Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="31" cy="16" r="2.5" fill="currentColor"/>
-                    </svg>
-                </span>
-                <span class="self-center text-lg font-semibold tracking-[-0.03em] leading-none">SkillSlot</span>
+            <a href="{{ $homeHref }}" class="inline-flex shrink-0 items-center leading-none" data-motion-brand>
+                <x-brand-logo />
             </a>
 
             <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-zinc-600">

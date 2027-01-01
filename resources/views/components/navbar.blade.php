@@ -24,15 +24,8 @@
 
 <header class="sticky top-0 z-40 border-b border-white/40 bg-white/70 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/40" data-motion-header>
     <div class="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <a href="{{ route('site.home') }}" class="inline-flex shrink-0 items-center gap-3 text-zinc-900 leading-none" data-motion-brand data-motion-action>
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
-                <svg viewBox="0 0 56 52" class="block h-9 w-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M8 42V10l16 8 16-8v32l-16-8-16 8Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M24 16c0-3.866 3.134-7 7-7s7 3.134 7 7c0 5.044-7 11-7 11s-7-5.956-7-11Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="31" cy="16" r="2.5" fill="currentColor"/>
-                </svg>
-            </span>
-            <span class="self-center text-lg font-semibold tracking-[-0.03em] leading-none">SkillSlot</span>
+        <a href="{{ route('site.home') }}" class="inline-flex shrink-0 items-center leading-none" data-motion-brand data-motion-action>
+            <x-brand-logo />
         </a>
 
         <nav class="hidden flex-1 items-center justify-center gap-10 lg:flex">
