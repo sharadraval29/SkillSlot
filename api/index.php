@@ -5,6 +5,12 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Vercel invokes this file at /api/index.php, which would otherwise make
+// Symfony strip the "/api" base path from incoming /api/* requests.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = dirname(__DIR__).'/public/index.php';
+
 // Vercel's serverless filesystem is read-only outside /tmp.
 $vercelStorage = '/tmp/storage';
 $vercelDirectories = [
