@@ -19,10 +19,27 @@ class ProfileSecurityTest extends TestCase
     public function test_profile_update_requires_photo_if_user_has_no_existing_photo(): void
     {
         $user = User::query()->create([
+            'name' => 'Provider Name',
+            'email' => 'provider-photo@example.com',
+            'password' => Hash::make('password123'),
+            'role' => User::ROLE_PROVIDER,
+        ]);
+
+        $response = $this->actingAs($user)->post(route('profile.update'), [
+            'name' => 'New Name',
+            'email' => 'new-provider@example.com',
+        ]);
+
+        $response->assertSessionHasErrors('profile_photo');
+    }
+
+    public function test_customer_can_update_profile_without_photo(): void
+    {
+        $user = User::query()->create([
             'name' => 'Old Name',
             'email' => 'old@example.com',
             'password' => Hash::make('password123'),
-            'role' => User::ROLE_USER,
+            'role' => User::ROLE_CUSTOMER,
         ]);
 
         $response = $this->actingAs($user)->post(route('profile.update'), [
@@ -30,7 +47,10 @@ class ProfileSecurityTest extends TestCase
             'email' => 'new@example.com',
         ]);
 
-        $response->assertSessionHasErrors('profile_photo');
+        $response->assertRedirect(route('customer.dashboard').'#profile-center');
+        $user->refresh();
+        $this->assertSame('New Name', $user->name);
+        $this->assertSame('new@example.com', $user->email);
     }
 
     public function test_user_can_update_profile_photo_and_details(): void

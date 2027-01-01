@@ -26,6 +26,13 @@ return new class extends Migration
                 MODIFY status ENUM('pending', 'accepted', 'rejected', 'completed', 'cancelled')
                 NOT NULL DEFAULT 'pending'
             ");
+        } elseif ($driver === 'pgsql') {
+            DB::statement('ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_status_check');
+            DB::statement("
+                ALTER TABLE bookings
+                ADD CONSTRAINT bookings_status_check
+                CHECK (status IN ('pending', 'accepted', 'rejected', 'completed', 'cancelled'))
+            ");
         }
     }
 
@@ -52,6 +59,13 @@ return new class extends Migration
                 ALTER TABLE bookings
                 MODIFY status ENUM('pending', 'confirmed', 'completed', 'cancelled')
                 NOT NULL DEFAULT 'pending'
+            ");
+        } elseif ($driver === 'pgsql') {
+            DB::statement('ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_status_check');
+            DB::statement("
+                ALTER TABLE bookings
+                ADD CONSTRAINT bookings_status_check
+                CHECK (status IN ('pending', 'confirmed', 'completed', 'cancelled'))
             ");
         }
     }

@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->trustProxies(at: '*');
+
         // Keep the legacy numeric role middleware and add Spatie aliases.
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,

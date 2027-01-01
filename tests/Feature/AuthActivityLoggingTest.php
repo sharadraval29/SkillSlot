@@ -44,14 +44,14 @@ class AuthActivityLoggingTest extends TestCase
             'role' => User::ROLE_USER,
         ]);
 
-        $response->assertRedirect('/customer/dashboard');
+        $response->assertRedirect(route('login'));
 
         $user = User::query()->where('email', 'student@example.com')->firstOrFail();
 
         $this->assertDatabaseHas('activity_logs', [
             'user_id' => $user->id,
-            'event_type' => 'auth.register',
-            'event_label' => 'New account registered',
+            'event_type' => 'auth.register.customer',
+            'event_label' => 'Customer registration submitted',
         ]);
     }
 }

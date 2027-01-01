@@ -915,8 +915,8 @@ class CustomerWebsiteController extends Controller
             ->when(!empty($validated['rating']), function (Builder $query) use ($validated): void {
                 $rating = (int) $validated['rating'];
                 $query->whereRaw(
-                    '(SELECT COALESCE(AVG(reviews.rating), 0) FROM reviews WHERE reviews.service_id = services.id AND reviews.is_approved = 1) >= ?',
-                    [$rating]
+                    '(SELECT COALESCE(AVG(reviews.rating), 0) FROM reviews WHERE reviews.service_id = services.id AND reviews.is_approved = ?) >= ?',
+                    [true, $rating]
                 );
             })
             ->when($availabilityDate, function (Builder $query) use ($availabilityDate): void {
