@@ -13,13 +13,20 @@ return new class extends Migration
     {
         Schema::create('service_categories', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('parent_id')->nullable()->constrained('service_categories')->nullOnDelete();
+            $table->uuid('parent_id')->nullable();
             $table->string('name');
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(true)->index();
             $table->unsignedInteger('display_order')->default(0);
             $table->timestamps();
+        });
+
+        Schema::table('service_categories', function (Blueprint $table) {
+            $table->foreign('parent_id')
+                ->references('id')
+                ->on('service_categories')
+                ->nullOnDelete();
         });
     }
 

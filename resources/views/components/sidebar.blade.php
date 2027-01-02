@@ -30,9 +30,7 @@
 <aside id="appSidebar" data-collapsed="0" class="sidebar-shell w-64 transition-[width] duration-300 ease-in-out bg-gradient-to-b from-[#060a12] via-[#080d16] to-[#060913] border-r border-white/10 flex flex-col shrink-0">
     <div class="p-5 border-b border-white/10">
         <div class="sidebar-brand-wrap flex items-center gap-3">
-            <div class="h-10 w-10 rounded-2xl border border-zinc-200 bg-zinc-950 text-white font-black text-lg flex items-center justify-center">
-                S
-            </div>
+            <x-brand-logo variant="light" :show-text="false" size="md" />
             <div class="min-w-0 sidebar-brand-text">
                 <p class="text-white text-lg font-black tracking-tight leading-tight">SkillSlot</p>
                 {{-- <p class="sidebar-brand-sub text-[11px] text-zinc-500 uppercase tracking-[0.18em]">Control Center</p> --}}

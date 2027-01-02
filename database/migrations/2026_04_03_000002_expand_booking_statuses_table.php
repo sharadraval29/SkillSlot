@@ -28,6 +28,17 @@ return new class extends Migration
             return;
         }
 
+        if ($driver === 'pgsql') {
+            DB::statement('ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_status_check');
+            DB::statement("
+                ALTER TABLE bookings
+                ADD CONSTRAINT bookings_status_check
+                CHECK (status IN ('pending', 'accepted', 'confirmed', 'in_progress', 'rejected', 'completed', 'cancelled'))
+            ");
+
+            return;
+        }
+
         if ($driver === 'sqlite') {
             $this->recreateSqliteBookingsTable([
                 'pending',
@@ -74,6 +85,17 @@ return new class extends Migration
             return;
         }
 
+        if ($driver === 'pgsql') {
+            DB::statement('ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_status_check');
+            DB::statement("
+                ALTER TABLE bookings
+                ADD CONSTRAINT bookings_status_check
+                CHECK (status IN ('pending', 'confirmed', 'completed', 'cancelled'))
+            ");
+
+            return;
+        }
+
         if ($driver === 'sqlite') {
             $this->recreateSqliteBookingsTable([
                 'pending',
@@ -87,6 +109,7 @@ return new class extends Migration
     private function recreateSqliteBookingsTable(array $statuses): void
     {
         DB::statement('PRAGMA foreign_keys = OFF');
+        DB::statement('PRAGMA legacy_alter_table = ON');
 
         try {
             Schema::rename('bookings', 'bookings_temp');
@@ -148,6 +171,7 @@ return new class extends Migration
 
             Schema::drop('bookings_temp');
         } finally {
+            DB::statement('PRAGMA legacy_alter_table = OFF');
             DB::statement('PRAGMA foreign_keys = ON');
         }
     }
